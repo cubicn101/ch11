@@ -6,7 +6,7 @@ public class Elevator{
    public Elevator(int topFloor){
       floor = 1;
       floorsTravelled = 0;
-      topfloor = topFloor;
+      this.topfloor = topFloor;
   }
   
    public int getCurrentFloor(){
@@ -18,17 +18,26 @@ public class Elevator{
   }
   
    public boolean goTo(int fr){
-	  if(fr > topfloor && fr <1 ){
+	  if(fr > topfloor || fr <1 ){
 		  return false;
 	  }else if (fr == floor){
 		  return false;
 	  }else{
+		  floorsTravelled += Math.abs(fr - floor);
 		  floor = fr;
-		  
-		  floorsTravelled = Math.abs(fr - floor);
+		  // order of the code matters
 		  return true;
 	  }
   }
+  /*
+   public void setFR(int f){
+	  floor = f;
+   }
+   
+   public void setTOP(int f){
+	   topfloor = f;
+   }
+   */
    
    public String toString(){
 	   return "Floor " + floor + " of " + topfloor;
