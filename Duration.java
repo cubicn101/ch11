@@ -5,9 +5,9 @@ public class Duration{
 	
 	public Duration(int hours, int minutes, int seconds){
 		int total = hours*3600 + minutes*60+ seconds;
-		hours = total/3600;
-		minutes = (total%3600) / 60;
-		seconds = (total%3600) % 60;
+		this.hours = total/3600;
+		this.minutes = (total%3600) / 60;
+		this.seconds = (total%3600) % 60;
 	}
 	
 	public Duration(int totalSeconds){
